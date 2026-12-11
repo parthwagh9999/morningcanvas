@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>New Tab — MorningCanvas</title><link rel="stylesheet" href="newtab.css"></head>
+<body data-theme="dawn">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="clock" id="clock" title="Click to toggle 12h / 24h clock">00:00</div>
+      <div class="greet" id="greet">Good day</div>
+    </div>
+
+    <form class="search-bar glass" id="searchForm">
+      <input class="inp search-inp" id="searchInput" placeholder="Search the web or enter URL...">
+      <select class="inp search-engine" id="searchEngine" title="Search engine">
+        <option value="https://www.google.com/search?q=">Google</option>
+        <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+      </select>
+      <button class="btn btn-pri" type="submit">Go</button>
+    </form>
+
+    <section class="glass">
+      <div class="label">
+        <span>Today's Top 3 Priorities</span>
+        <div class="label-actions">
+          <span id="dateLbl"></span>
+          <button class="btn btn-mini" id="clearDoneBtn" title="Clear completed tasks">Clear Done</button>
+          <button class="btn btn-mini" id="clearAllTasksBtn" title="Clear all tasks">Clear All</button>
+        </div>
+      </div>
+      <div class="carry-banner" id="carryBanner" style="display:none">
+        <span id="carryText">Carry over yesterday's unfinished tasks?</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-pri btn-mini" id="carryYesBtn">Carry Over</button>
+          <button class="btn btn-mini" id="carryNoBtn">Dismiss</button>
+        </div>
+      </div>
+      <div id="taskList"></div>
+      <div class="add-row" id="addTaskRow">
+        <input class="inp" id="taskInput" placeholder="Add a top priority for today...">
+        <button class="btn btn-pri" id="addTaskBtn">Add</button>
+      </div>
+    </section>
+
+    <div class="dock" id="dock"></div>
+  </div>
+
+  <div class="drawer glass" id="padDrawer">
+    <div class="label" style="margin-bottom:4px">
+      <span>Quick Scratchpad</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn btn-mini" id="clearPadBtn">Clear</button>
+        <button class="btn btn-mini" id="closePadBtn">✕</button>
+      </div>
+    </div>
+    <textarea id="padArea" placeholder="Jot a quick thought... auto-saved locally."></textarea>
+  </div>
+
+  <div class="breathe-modal" id="breatheModal">
+    <div class="breathe-inner" style="text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:28px">
+      <div class="orb" id="orbTxt">Inhale</div>
+      <div id="breatheCount" style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums">60s remaining</div>
+      <div style="opacity:0.85;font-size:14px">4s Inhale · 4s Hold · 4s Exhale · 4s Rest</div>
+      <button class="btn" id="closeBreatheBtn" style="background:#fff;color:#0F172A">Done</button>
+    </div>
+  </div>
+
+  <div class="breathe-modal" id="linkModal">
+    <div class="modal-card">
+      <div class="label" style="margin:0"><span>Add Quick Shortcut</span></div>
+      <div style="display:flex;gap:8px">
+        <input class="inp" id="scEmojiInp" value="✨" maxlength="4" style="width:58px;flex:none;text-align:center" title="Shortcut icon/emoji">
+        <input class="inp" id="scNameInp" placeholder="Name (e.g., Docs)">
+      </div>
+      <div class="emoji-picks" id="emojiPicks">
+        <button type="button" class="btn btn-mini" data-emoji="✨">✨</button>
+        <button type="button" class="btn btn-mini" data-emoji="📄">📄</button>
+        <button type="button" class="btn btn-mini" data-emoji="🎧">🎧</button>
+        <button type="button" class="btn btn-mini" data-emoji="📚">📚</button>
+        <button type="button" class="btn btn-mini" data-emoji="💬">💬</button>
+        <button type="button" class="btn btn-mini" data-emoji="⚡">⚡</button>
+      </div>
+      <input class="inp" id="scUrlInp" placeholder="URL (e.g., https://docs.google.com)">
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" id="cancelLinkBtn">Cancel</button>
+        <button class="btn btn-pri" id="saveLinkBtn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="corners">
+    <div>
+      <button class="btn" id="themeBtn">Theme</button>
+      <button class="btn" id="clockFmtBtn">24h</button>
+      <button class="btn" id="addLinkBtn">+ Shortcut</button>
+      <button class="btn" id="restoreDockBtn">Restore Dock</button>
+    </div>
+    <div>
+      <button class="btn" id="breatheBtn">60s Breathe</button>
+      <button class="btn" id="padBtn">Scratchpad</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="newtab.js"></script>
+</body>
+</html>
