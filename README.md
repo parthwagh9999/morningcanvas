@@ -6,6 +6,16 @@
 
 ![MorningCanvas Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Minimalist New Tab | 2. Dusk Theme & Completed Task |
+| :---: | :---: |
+| ![1. Minimalist New Tab](docs/01-overview.png)<br>_Calm focus canvas with top priority tasks and dock shortcuts._ | ![2. Dusk Theme & Completed Task](docs/02-action.png)<br>_Toggle crisp Dusk mode and check off completed daily priorities._ |
+
+| 3. 60-Second Guided Breathing | 4. Persistent Quick Scratchpad |
+| :---: | :---: |
+| ![3. 60-Second Guided Breathing](docs/03-controls.png)<br>_Built-in mindful breathing timer with visual inhale/exhale guide._ | ![4. Persistent Quick Scratchpad](docs/04-result.png)<br>_Slide-over scratchpad synced locally across every new tab._ |
+
 ## Overview
 Serene offline New Tab dashboard with Top 3 daily priorities, speed-dial dock, and breathing reset. Built using `New Tab Page Override` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -52,6 +62,10 @@ README.md
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
